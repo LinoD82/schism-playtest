@@ -1,0 +1,4 @@
+AdversaryId,PatternIndex,Type,Name,Damage,Steadfast,Description
+boss_magistrate_01,0,attack,Interrogation,6,0,"A formal imperial examination demanding sacrifice to the Genius of Caesar."
+boss_magistrate_01,1,heavyAttack,Damnatio ad Bestias,18,0,"The Magistrate condemns the confessor to the beasts in the amphitheater."
+boss_docetic_01,0,attack,Gnostic Illusion,8,0,"Projecting illusory theological phantasms (8 Dmg). Forces player to cycle 1 card (Draw 1, Discard 1)."

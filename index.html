@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/schism-playtest/">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Schism: Contra Mundum — A Tactical Theological Roguelike Deckbuilder set in the Early Church.">
+  <meta name="theme-color" content="#030304">
+
+  <!-- OpenGraph metadata -->
+  <meta property="og:title" content="Schism: Contra Mundum">
+  <meta property="og:description" content="A Tactical Theological Roguelike Deckbuilder set in the Early Church.">
+  <meta property="og:type" content="website">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Schism: Contra Mundum">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>Schism: Contra Mundum</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preload" as="image" href="assets/assets/images/screens/title_screen.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/assets/images/screens/schism_logo.webp" fetchpriority="high">
+
+  <!-- Catacomb Chiaroscuro Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700;800;900&family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
+  <style>
+    @font-face {
+      font-family: 'Cinzel';
+      src: local('Cinzel');
+    }
+    @font-face {
+      font-family: 'EBGaramond';
+      src: local('EB Garamond');
+    }
+    @font-face {
+      font-family: 'CinzelDecorative';
+      src: local('Cinzel Decorative');
+    }
+
+    @property --arc-start {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+    @property --arc-end {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 158deg;
+    }
+    @property --progress-dash-animation {
+      syntax: "*";
+      inherits: false;
+      initial-value: , progress-dash 3s ease-in-out infinite;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: #030304;
+      color: #e9dec8;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    #schism-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1.5rem;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(201, 162, 91, 0.14) 0%, rgba(16, 13, 10, 0.92) 48%, #030304 100%);
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      #schism-splash {
+        transition: opacity 0.28s ease-out;
+      }
+    }
+
+    #schism-splash.is-hiding {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #schism-splash .splash-seal {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.85));
+    }
+
+    #schism-splash h1 {
+      margin: 0.35rem 0 0;
+      font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+      font-size: clamp(1.35rem, 2.8vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #d9b36c;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    #schism-splash p {
+      margin: 0 0 0.6rem;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      color: #a8997e;
+    }
+
+    /* Hide native browser indeterminate progress bar chrome */
+    progress.loading-spinner:indeterminate::-webkit-progress-bar,
+    progress.loading-spinner:indeterminate::-webkit-progress-value,
+    progress.loading-spinner:indeterminate::-moz-progress-bar,
+    progress.loading-spinner:indeterminate::slider-fill {
+      display: none;
+      background: none;
+    }
+
+    progress.loading-spinner:indeterminate {
+      --_from: calc(90deg + var(--arc-start, 0deg));
+      --_to: calc(90deg + var(--arc-end, 158deg));
+      --size: 38px;
+      --thickness: 3px;
+      --spinner-color: #c9a25b;
+      --track-color: rgba(201, 162, 91, 0.18);
+      --spinner-duration: 1.5s;
+      --_used-spinner-duration: var(--spinner-duration);
+
+      position: relative;
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      appearance: none;
+      border: 0;
+      background: conic-gradient(
+          from var(--_from),
+          var(--spinner-color) calc(var(--_to) - var(--_from)),
+          transparent 0
+        )
+        var(--track-color);
+
+      animation:
+        progress-spin var(--_used-spinner-duration) linear infinite
+        var(--progress-dash-animation, );
+    }
+
+    @supports (background-clip: border-area) {
+      progress.loading-spinner:indeterminate {
+        background-clip: border-area;
+        border: var(--thickness) solid transparent;
+        background-origin: border-box;
+      }
+    }
+
+    @supports not (background-clip: border-area) {
+      progress.loading-spinner:indeterminate {
+        --clip-boundary: calc(100% - var(--thickness));
+        -webkit-mask-image: radial-gradient(
+          farthest-side,
+          transparent var(--clip-boundary),
+          black var(--clip-boundary)
+        );
+        mask-image: radial-gradient(
+          farthest-side,
+          transparent var(--clip-boundary),
+          black var(--clip-boundary)
+        );
+      }
+    }
+
+    @media (forced-colors: active) {
+      progress.loading-spinner:indeterminate {
+        forced-color-adjust: none;
+        --spinner-color: CanvasText;
+        --track-color: Canvas;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      progress.loading-spinner:indeterminate {
+        --_used-spinner-duration: 6s;
+        --progress-dash-animation: ;
+        --arc-end: 158deg;
+      }
+    }
+
+    @keyframes progress-spin {
+      to {
+        rotate: 1turn;
+      }
+    }
+
+    @keyframes progress-dash {
+      from {
+        --arc-start: 0deg;
+        --arc-end: 3deg;
+      }
+      50% {
+        --arc-start: 100deg;
+        --arc-end: 358deg;
+      }
+      to {
+        --arc-start: 360deg;
+        --arc-end: 363deg;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="schism-splash">
+    <img class="splash-seal" src="icons/Icon-192.png" alt="" width="112" height="112" fetchpriority="high">
+    <h1>SCHISM: CONTRA MUNDUM</h1>
+    <p>PREPARING THE CATACOMBS&hellip;</p>
+    <progress aria-label="Loading Schism: Contra Mundum" class="loading-spinner"></progress>
+  </main>
+
+  <script>
+    (function () {
+      var dismissed = false;
+      function dismissSplash() {
+        if (dismissed) return;
+        dismissed = true;
+        var splash = document.getElementById('schism-splash');
+        if (!splash) return;
+        splash.classList.add('is-hiding');
+        var anims = typeof splash.getAnimations === 'function' ? splash.getAnimations() : [];
+        if (anims.length === 0) {
+          splash.remove();
+          return;
+        }
+        splash.addEventListener('transitionend', function () {
+          splash.remove();
+        }, { once: true });
+        window.setTimeout(function () {
+          if (splash.parentNode) splash.remove();
+        }, 450);
+      }
+
+      window.addEventListener('flutter-first-frame', dismissSplash, { once: true });
+      window.setTimeout(dismissSplash, 12000);
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

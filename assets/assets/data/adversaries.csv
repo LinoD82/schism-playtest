@@ -1,0 +1,3 @@
+TemplateId,Name,Title,Act,MaxConfusion,InitialSteadfast,StatusEffects
+boss_magistrate_01,The Roman Magistrate,Proconsul Africae,1,100,0,interrogator
+boss_docetic_01,The Docetic Hierophant,Archon of the Phantom Flesh,1,90,0,phantom_flesh
